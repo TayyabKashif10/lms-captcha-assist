@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AMS NUST Auto Sign-in",
+  "version": "1.0.0",
+  "description": "Presses Sign in on the AMS NUST login page once Chrome has filled in your saved credentials.",
+  "permissions": ["debugger", "storage"],
+  "action": { "default_popup": "popup.html", "default_title": "AMS NUST Auto Sign-in" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_security_policy": {
+  "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+},
+  "content_scripts": [
+    {
+      "matches": ["https://ams.nust.edu.pk/login.php*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://ams.nust.edu.pk/verify.php*"],
+      "js": ["verify.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

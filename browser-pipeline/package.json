@@ -1,0 +1,13 @@
+{
+  "name": "captcha-browser-pipeline",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test/parity.mjs 3000"
+  },
+  "description": "",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1"
+  }
+}
