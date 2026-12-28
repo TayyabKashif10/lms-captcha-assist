@@ -10,7 +10,7 @@
   // Arriving here from login.php itself means the last sign-in was rejected. Don't resubmit, or a
   // wrong saved password would loop until the account is locked.
   if (document.referrer.startsWith(location.origin + '/login.php')) {
-    console.info('[AMS auto sign-in] Last sign-in did not go through, leaving this one to you.');
+    console.info('[NLCA] Last sign-in did not go through, leaving this one to you.');
     return;
   }
 
@@ -39,6 +39,6 @@
     // so ask the background worker to press Enter on the focused button.
     button.focus();
     const result = await chrome.runtime.sendMessage('press-enter').catch((e) => ({ error: e.message }));
-    if (result?.error) console.warn('[AMS auto sign-in]', result.error);
+    if (result?.error) console.warn('[NLCA]', result.error);
   }, 250);
 })();

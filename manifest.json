@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "AMS NUST Auto Sign-in",
+  "name": "NLCA: Nust LMS Captcha Assist",
   "version": "1.0.0",
-  "description": "Presses Sign in on the AMS NUST login page once Chrome has filled in your saved credentials.",
+  "description": "Signs you in to AMS NUST with the credentials Chrome has saved, and solves the CAPTCHA on the verify page.",
   "permissions": ["debugger", "storage"],
-  "action": { "default_popup": "popup.html", "default_title": "AMS NUST Auto Sign-in" },
+  "action": { "default_popup": "popup.html", "default_title": "NLCA: Nust LMS Captcha Assist" },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_security_policy": {
   "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"

@@ -6,7 +6,7 @@
 
   function fillCaptchaField(text) {
     const field = document.querySelector('#captcha');
-    if (!field) return console.warn('[AMS] CAPTCHA field not found.');
+    if (!field) return console.warn('[NLCA] CAPTCHA field not found.');
     field.value = text;
     field.dispatchEvent(new Event('input', { bubbles: true }));
     field.dispatchEvent(new Event('change', { bubbles: true }));
@@ -19,8 +19,8 @@
 
     function submitVerify() {
     const button = document.querySelector('button.sx-submit');
-    if (!button) return console.warn('[AMS] Verify button not found.');
-    if (button.disabled) return console.warn('[AMS] Verify button is disabled.');
+    if (!button) return console.warn('[NLCA] Verify button not found.');
+    if (button.disabled) return console.warn('[NLCA] Verify button is disabled.');
     const form = button.form;
     if (form && form.requestSubmit) form.requestSubmit(button);   // like a real click: validation + submit handlers
     else button.click();
@@ -45,28 +45,28 @@
 
   const img = document.querySelector('img.sx-captcha-img');
   if (!img) return; // no CAPTCHA on this page
-  console.log('[AMS] CAPTCHA id:', new URL(img.src).searchParams.get('id'));
+  console.log('[NLCA] CAPTCHA id:', new URL(img.src).searchParams.get('id'));
 
   (async () => {
     const r = await chrome.runtime.sendMessage({ type: 'solve-captcha', url: await captchaDataUrl(img) });
-    if (!r || r.error) return console.warn('[AMS] CAPTCHA solver failed:', r && r.error);
+    if (!r || r.error) return console.warn('[NLCA] CAPTCHA solver failed:', r && r.error);
 
-    console.log('[AMS] CAPTCHA text:', r.text, 'confidences:', r.confidences.map((c) => c.toFixed(2)).join(' '));
-    if (!r.complete) console.warn(`[AMS] only ${r.text.length} of 6 characters found; answer is probably wrong.`);
-    else if (r.confidences.some((c) => c < MIN_CONFIDENCE)) console.warn('[AMS] low confidence on some characters.');
+    console.log('[NLCA] CAPTCHA text:', r.text, 'confidences:', r.confidences.map((c) => c.toFixed(2)).join(' '));
+    if (!r.complete) console.warn(`[NLCA] only ${r.text.length} of 6 characters found; answer is probably wrong.`);
+    else if (r.confidences.some((c) => c < MIN_CONFIDENCE)) console.warn('[NLCA] low confidence on some characters.');
 
     fillCaptchaField(r.text);
     const { autoCaptcha } = await chrome.storage.local.get({ autoCaptcha: true });
     if (!autoCaptcha) {
-      console.info('[AMS] Auto CAPTCHA is off; leaving the form for you to submit.');
+      console.info('[NLCA] Auto CAPTCHA is off; leaving the form for you to submit.');
       return
     };
     if (!captchaMismatch()){
       submitVerify();
     }else{
-      console.warn('[AMS] CAPTCHA mismatch detected; not submitting the form to avoid lockout.')
+      console.warn('[NLCA] CAPTCHA mismatch detected; not submitting the form to avoid lockout.')
     };
     
 
-  })().catch((e) => console.warn('[AMS] CAPTCHA solving error:', e));
+  })().catch((e) => console.warn('[NLCA] CAPTCHA solving error:', e));
 })();

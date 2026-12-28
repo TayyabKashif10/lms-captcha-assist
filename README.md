@@ -1,4 +1,4 @@
-# AMS NUST Auto Sign-in
+# NLCA: Nust LMS Captcha Assist
 
 A Chrome extension that signs you in to [ams.nust.edu.pk](https://ams.nust.edu.pk/login.php). It presses **Sign in** once Chrome has filled in your saved username and password, then reads the CAPTCHA on the verify page, fills in the answer and submits it.
 
@@ -46,7 +46,7 @@ Its content scripts run only on `ams.nust.edu.pk/login.php` and `ams.nust.edu.pk
 
 ## Troubleshooting
 
-Messages from the extension appear in the page's DevTools console (F12), prefixed with `[AMS]` or `[AMS auto sign-in]`.
+Messages from the extension appear in the page's DevTools console (F12), prefixed with `[NLCA]`.
 
 | Problem | Things to check |
 | --- | --- |
