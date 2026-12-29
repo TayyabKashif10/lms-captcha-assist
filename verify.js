@@ -1,5 +1,7 @@
-// On the verify page: reads the CAPTCHA picture, solves it with the background pipeline,
-// and writes the answer in the CAPTCHA field.
+// On the verify page, either:
+// - Cloudflare Turnstile: waits until the check has passed, then submits. It never touches the check itself.
+// - picture CAPTCHA (the older version of the page): solves it with the background pipeline,
+//   writes the answer in the CAPTCHA field and submits.
 (() => {
 
   var MIN_CONFIDENCE = 0.8;   // below this a character is a guess
@@ -42,6 +44,36 @@
       fr.readAsDataURL(png);
     });
   }
+
+  // True if the last attempt was rejected. The "could not load" box is also an .sx-alert-error, but it
+  // is always in the page (hidden) and says nothing about the last attempt.
+  function turnstileRejected() {
+    return document.referrer.startsWith(location.origin + '/verify.php')
+      || !!document.querySelector('.sx-alert-error:not([data-turnstile-blocked])');
+  }
+
+  function submitWhenTurnstilePasses(form) {
+    // Submitting again by itself could loop for as long as the site keeps rejecting it.
+    if (turnstileRejected()) {
+      console.info('[NLCA] Last check did not go through, leaving this one to you.');
+      return;
+    }
+    const timer = setInterval(async () => {
+      // Turnstile adds this hidden field itself and fills it in once the check has passed.
+      if (!form.querySelector('[name="cf-turnstile-response"]')?.value) return;
+      clearInterval(timer);
+
+      const { autoCaptcha } = await chrome.storage.local.get({ autoCaptcha: true });
+      if (!autoCaptcha) {
+        console.info('[NLCA] Auto CAPTCHA is off; leaving the form for you to submit.');
+        return;
+      }
+      submitVerify();
+    }, 250);
+  }
+
+  const turnstileForm = document.querySelector('form[data-turnstile-form]');
+  if (turnstileForm) return submitWhenTurnstilePasses(turnstileForm);
 
   const img = document.querySelector('img.sx-captcha-img');
   if (!img) return; // no CAPTCHA on this page
